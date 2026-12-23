@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>英語會考通 · English Master</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f4f7f4;color:#163d40;font:16px/1.65 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:0 18px}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:19px 0}a{color:#176962;text-decoration:none;font-weight:650}b{font-weight:800}header b{letter-spacing:1px}header b:before{content:'E';display:inline-block;text-align:center;width:32px;background:#116859;color:white;border-radius:9px;margin-right:9px;font:bold italic 24px/32px Georgia}.hero{background:#114e48;color:white;border-radius:24px;position:relative;overflow:hidden;padding:29px 32px}.hero svg{position:absolute;bottom:0;right:0;width:49%;height:auto}.hero div{position:relative;max-width:49%}h1{margin:4px 0 10px;font-size:clamp(28px,4vw,41px);letter-spacing:2px}small{color:#537271}.hero small{color:#ffdc86;letter-spacing:2px;font-weight:bold}progress{display:block;accent-color:#ffd36c;width:100%;height:12px;margin:9px 0}nav{margin:21px 0;gap:6px}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #ceded9;background:white;padding:10px 16px;border-radius:12px;max-width:100%}button{font-weight:650;cursor:pointer}button:hover{border-color:#129782;background:#eefaf5}nav button{flex:auto;background:transparent;border-color:transparent;padding:10px}button.on,.go,.go:hover{background:#126c5b;color:white}.sun{background:#ffda81;border-color:#ffda81;color:#443516}section{background:white;border:1px solid #deebe6;border-radius:21px;padding:25px;box-shadow:0 8px 28px #113e3307}article{text-align:center;padding:24px 0 6px}h2{margin:6px 0 12px}h3{font-size:clamp(30px,5vw,49px);margin:12px 0;overflow-wrap:anywhere}.center{justify-content:center}.spread{justify-content:space-between}.box,blockquote{background:#eef7f2;padding:18px;border-radius:14px;margin:16px 0;white-space:pre-line;overflow-wrap:anywhere}blockquote{font-size:19px;line-height:1.85;text-align:left}.opt{width:100%;text-align:left;margin:5px 0}.bad{background:#fff0e7;color:#92391e}.good{background:#dbf6e2;color:#185b37}footer{text-align:center;margin:24px 0;color:#52706b;font-size:14px}textarea{width:100%}input{min-width:0}button:disabled{cursor:default}summary{cursor:pointer}#status{color:#984117} @media(max-width:640px){.hero{padding:20px}.hero div{max-width:100%}.hero svg{width:43%;opacity:.42;bottom:40px}.hero small{font-size:11px}nav button{flex:1 1 29%;font-size:15px;padding:8px 1px}section{padding:15px}header{font-size:14px}button{padding:10px 12px}article{padding-top:14px}}
+</style>
+<main><header><b>English Master</b><a href="/Chinese/">← 國中會考</a></header>
+<div class=hero><svg viewBox="0 0 480 220" aria-hidden="true">
+<circle cx="328" cy="91" r="66" fill="#ffdb86"/><path fill="#85c9ae" d="M30 220L161 81Q174 66 188 80L226 117 282 68 390 162 480 65V220"/><path fill="#389684" d="M0 220Q105 109 180 144T340 131T480 107V220"/><path fill="#217269" d="M0 220Q95 159 220 177T480 121V220"/>
+<g fill="#e6f5df"><path d="M93 51q8-16 20-7q15-26 32 1q17-5 18 6Z M366 49q15-22 25-14q13-22 31 5q13-2 17 9Z"/></g>
+<path d="M65 202L480 171" stroke="#103f41" stroke-width="9"/>
+<g transform="translate(119 148) rotate(-4)"><path d="M0 42L16 12Q22 0 43 0H370V45H0Z" fill="#fff7dc"/><path d="M7 29L18 11H48V29Z" fill="#173f46"/><path stroke="#f18b4d" stroke-width="7" d="M3 36H370"/><path stroke="#22555a" stroke-dasharray="22 7" stroke-width="16" d="M60 19H370"/><path stroke="#144945" stroke-width="4" d="M172 0V45M314 0V45"/></g></svg>
+<div><small>國中教育會考　 /　 ENGLISH</small><h1>英語會考通</h1><span id=stats></span><progress id=bar max=10 value=0></progress><span id=level></span></div></div>
+<nav id=nav></nav><section id=app></section><div role=status id=status></div><footer>Martin Tsai　·　<a href="/Vocabulary/">英文單字學習</a>　·　<a href="/">個人首頁</a><br>原創模擬練習，進度只保存在此瀏覽器。</footer></main>
+<script>
+const units=['校園生活','交通旅行','日常購物','環境與健康','時間與計畫','人際互動']
+const base=`borrow|借入|May I borrow your pencil?
+lend|借給|Can you lend me a ruler?
+return|歸還|Please return the book by Friday.
+library|圖書館|We study in the library after school.
+subject|科目|My favorite subject is science.
+practice|練習|I practice playing the piano every day.
+prepare|準備|Let's prepare for the test together.
+contest|比賽|Amy won the singing contest.
+notice|公告|Read the notice on the door.
+grade|成績|I got a good grade in math.
+station|車站|Meet me at the train station.
+ticket|票|How much is a one-way ticket?
+arrive|抵達|We will arrive in Taipei at noon.
+leave|離開|We leave home at seven.
+across|橫越|Walk across the street carefully.
+straight|直走；筆直地|Go straight for two blocks.
+traffic|交通|Traffic is heavy this morning.
+passenger|乘客|Each passenger needs a ticket.
+bridge|橋|The bridge is closed today.
+miss|錯過|Hurry up or you'll miss the bus.
+price|價格|The price includes a drink.
+cheap|便宜的|These socks are cheap.
+expensive|昂貴的|The red bag is too expensive.
+cost|價值；要花費|How much does this coat cost?
+spend|花費（金錢或時間）|I spend an hour reading every night.
+pay|付款|Can I pay by card?
+change|零錢；找零|Here is your change.
+size|尺寸|Do you have a larger size?
+choose|選擇|Choose a color you like.
+enough|足夠的|Do we have enough money?
+recycle|回收再利用|We recycle paper at school.
+reduce|減少|Let's reduce food waste.
+protect|保護|Trees help protect the soil.
+pollution|汙染|Air pollution can make us sick.
+healthy|健康的|Walking keeps us healthy.
+medicine|藥物|Take this medicine after lunch.
+fever|發燒|My brother has a fever.
+exercise|運動|I exercise twice a week.
+habit|習慣|Reading is a good habit.
+save|節省；拯救|Turn off the light to save energy.
+during|在……期間|We stayed home during the storm.
+until|直到|Wait here until I come back.
+already|已經|I have already finished my homework.
+almost|幾乎|It is almost midnight.
+usually|通常|We usually walk to school.
+seldom|很少|Ken seldom eats out.
+decide|決定|We need to decide where to go.
+plan|計畫|We plan to visit Tainan.
+instead|改為；替代|It rained, so we stayed home instead.
+finally|終於|The bus finally came.
+invite|邀請|Let's invite Sue to dinner.
+agree|同意|I agree with you.
+share|分享|We share a room.
+promise|承諾|I promise to be on time.
+believe|相信|I believe you.
+explain|解釋|Can you explain the rule again?
+suggest|建議|I suggest taking the train.
+polite|有禮貌的|It is polite to say thank you.
+nervous|緊張的|I feel nervous before a test.
+proud|感到驕傲的|I'm proud of my team.`.split('\n').map(x=>x.split('|'))
+const quiz=[
+["I ____ my bag on the bus yesterday.","left|leave|have left|will leave","yesterday 指已結束的過去時間，leave 的過去式是 left。"],
+["Mia has lived in Xizhi ____ 2020.","since|for|during|until","2020 是起點，用 since。for 後面接一段時間。"],
+["If it ____ tomorrow, we will play inside.","rains|rain|will rain|rained","表示未來可能發生的條件，if 子句用現在簡單式。"],
+["The windows ____ by our class every Friday.","are cleaned|clean|cleaned|is cleaned","窗戶是被清潔的，複數主詞搭配 are 加過去分詞。"],
+["Do you know where ____?","the station is|is the station|does the station|the station be","間接問句使用主詞在前、動詞在後的語序。"],
+["Ted enjoys ____ pictures of birds.","taking|take|to take|takes","enjoy 後面接動名詞，take 要去 e 再加 ing。"],
+["The girl ____ helped me is my neighbor.","who|whose|which|what","先行詞是人，關係代名詞在子句中當主詞，用 who。"],
+["There isn't ____ milk left in the fridge.","much|many|a few|several","milk 是不可數名詞，用 much 表示量。"],
+["Which day can Leo borrow a book after 5 p.m.?","Wednesday|Monday|Friday|Sunday","週三開到晚上七點，其他開館日五點就關門。","RIVER LIBRARY\nMon–Fri  9 a.m.–5 p.m.\nWednesday only: open until 7 p.m.\nClosed on weekends."],
+["Why should May bring a cup?","To get a lower price.|To enter the park.|To sell tea.|To get free cake.","自備杯折五元。注意是折價，並非免費。","PARK CAFÉ · Green Week\nIced tea $40. Bring your own cup and pay $5 less. This offer ends on Sunday."],
+["What will Ben most likely do next?","Go to the gym.|Wait at the gate.|Go home.|Buy an umbrella.","最後一則訊息寫出新的見面地點，Ben 回覆正在過去。","Amy: Meet me at the school gate at four.\nAmy: It's pouring! Let's meet inside the gym instead.\nBen: OK, I'm on my way."],
+["How many people can still join the trip?","Three.|Five.|Twelve.|Fifteen.","總名額 15 人，已有 12 人報名，還剩 3 人。","Bike Trip • Saturday\nWe can take up to 15 students. Twelve have signed up. Bring water and a helmet. Bikes are provided."],
+["Where will the speaker go first?","The library.|The bank.|The park.|The station.","first 和 then 表明先後順序。","I'll go to the library first and then meet you at the station."],
+["What time will the bus leave?","8:45|8:15|8:30|9:00","a quarter to nine 指九點前十五分鐘。","It's eight thirty now. Our bus leaves at a quarter to nine."],
+["What should students bring?","A pencil.|Lunch.|A watch.|A map.","午餐由學校準備，學生要帶鉛筆。","We'll give you lunch and a map. Please remember to bring a pencil."],
+["How will the speaker get to school today?","By bus.|By bike.|On foot.|By car.","usually 指平常，but 後面才是今天的交通方式。","I usually ride my bike to school, but it's raining today, so I'll take the bus."]]
+const $=id=>document.getElementById(id), app=$('app'),key='martin.EM.1',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let d={custom:[],errors:{},due:{},wins:{},xp:0},mode=0,u=0,i=0,list=[],q=0,score=0,wrong=[],hint=false
+try{Object.assign(d,JSON.parse(localStorage.getItem(key)))}catch{}
+function save(){let date=new Date().toDateString();if(date!==d.date){d.day=0;d.date=date}
+try{localStorage.setItem(key,JSON.stringify(d))}catch{$('status').textContent='瀏覽器無法儲存進度。'}
+$('stats').textContent='今日完成 '+d.day+' / 10 題　·　待訂正 '+Object.keys(d.errors).length
+$('bar').value=d.day;$('level').textContent='Lv. '+(1+Math.floor(d.xp/100))+'　✦ '+d.xp+' XP'}
+function speak(s){if(!window.speechSynthesis)return audioFail();speechSynthesis.cancel();let a=new SpeechSynthesisUtterance(s);a.lang='en-US';a.rate=Number($('rate')?.value||.9);a.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))audioFail()};speechSynthesis.speak(a)}
+function audioFail(){$('status').textContent='無法播放，請檢查裝置的英文語音與音量。'}
+const rate='<select id=rate aria-label="語速"><option value=".9">一般語速</option><option value=".65">慢速</option><option value="1.1">加速</option></select>'
+function openMode(n){window.speechSynthesis?.cancel();mode=n;$('status').textContent=''
+$('nav').innerHTML=['單字卡','聽寫','錯題本','文法','閱讀','聽力','字庫'].map((x,k)=>'<button class="'+(k===n?'on':'')+'" onclick="openMode('+k+')">'+x+'</button>').join('')
+if(n<3){i=0;deck()}else if(n<6){q=score=0;wrong=[];test()}else manage()}
+function deck(){let all=base.concat(d.custom)
+list=mode===2?all.filter(([w])=>Object.hasOwn(d.errors,w)):u===7?all.filter(([w])=>d.due[w]?.time<=Date.now()):u===6?d.custom:all.slice(u*10,u*10+10)
+card()}
+function card(){hint=false;let w=list[i]?.[0]
+app.innerHTML='<div class="row spread">'+(mode===2?'<b>錯題重練 · 連續答對三次移出</b>':'<select aria-label="選擇字庫" onchange="u=+this.value;i=0;deck()">'+units.concat('我的字庫','到期複習').map((x,k)=>'<option '+(k===u?'selected':'')+' value="'+k+'">'+x+'</option>').join('')+'</select>')+'<small>'+(w?(i+1)+' / '+list.length:'')+'</small></div>'
+if(!w){app.innerHTML+='<article><h2>'+(mode===2?'目前沒有錯題':u===6?'尚未匯入單字':'目前沒有到期單字')+'</h2><button onclick="u=0;openMode('+(u===6&&mode!==2?6:0)+')">'+(u===6&&mode!==2?'匯入字庫':'回到單字卡')+'</button></article>';return}
+let [,z,e]=list[i]
+app.innerHTML+='<article>'+(mode===0?'<small>看英文，先想想中文意思</small><h3 lang=en>'+esc(w)+'</h3><div id=flip><button class=sun onclick="reveal()">翻卡看解答</button></div>':'<h2>聽發音，拼出單字</h2><small>'+(Object.hasOwn(d.errors,w)?'連續答對 '+d.errors[w]+' / 3':'答錯或使用提示會加入錯題本')+'</small>')+
+'<p class="row center"><button onclick="speak(list[i][0])">▶ 播放單字</button>'+rate+'</p>'+
+(mode===0?'<div class="row center"><button onclick="move(-1)">上一張</button><button class=go onclick="openMode(1)">開始聽寫</button><button onclick="move(1)">下一張</button></div>':'<form onsubmit="check();return false"><input id=ans placeholder="輸入英文單字" aria-label="英文拼字" autocomplete=off autocapitalize=off spellcheck=false required><p class="row center"><button id=tip type=button onclick="showTip()">提示</button><button class=go>送出答案</button></p></form><div id=result aria-live=polite></div>')+'</article>'
+if(mode)$('ans').focus({preventScroll:true})}
+function move(n){i=(i+n+list.length)%list.length;card()}
+function reveal(){let [,z,e]=list[i];$('flip').innerHTML='<div class=box><b>'+esc(z)+'</b>'+(e?'<p>'+esc(e)+'</p><button onclick="speak(list[i][2])">▶ 聽例句</button>':'')+'</div>'}
+function miss(w){d.errors[w]=0;delete d.due[w];save()}
+function showTip(){let [w,z]=list[i];hint=true;miss(w);$('tip').textContent=w[0]+'… '+z;$('ans').focus()}
+function award(id,ok){d.day++;if(ok&&d.wins[id]!==d.date){d.xp+=10;d.wins[id]=d.date}save()}
+function check(){let [w,z,e]=list[i],ok=$('ans').value.trim().toLowerCase()===w.toLowerCase(),clean=ok&&!hint
+if(!clean)miss(w);else{if(Object.hasOwn(d.errors,w)&&++d.errors[w]>=3)delete d.errors[w]
+if(!Object.hasOwn(d.errors,w)){let old=d.due[w];if(!old||old.time<=Date.now()){let k=Math.min((old?.k??-1)+1,3);d.due[w]={k,time:Date.now()+[1,3,7,14][k]*86400000}}}}
+award(w,clean);document.querySelector('form').remove()
+$('result').innerHTML='<div class="box '+(clean?'good':'bad')+'">'+(clean?'答對了！':ok?'拼對了，請再試著不看提示。':'再練習一次！')+'<br><b>'+esc(w)+' · '+esc(z)+'</b><br>'+esc(e)+'<br>'+(Object.hasOwn(d.errors,w)?'錯題連對 '+d.errors[w]+' / 3':'下次複習 '+new Date(d.due[w].time).toLocaleDateString('zh-TW'))+'</div><button class=go onclick="advance()">繼續 →</button>'}
+function advance(){if(mode===2||u===7){if(mode===2?Object.hasOwn(d.errors,list[i][0]):d.due[list[i][0]]?.time<=Date.now())i++;else list=list.filter((_,k)=>k!==i);i=i%Math.max(1,list.length);card()}else if(i===list.length-1){app.innerHTML='<h2>完成這一組聽寫</h2><div class="row"><button onclick="openMode(2)">練習錯題</button><button onclick="openMode(1)">再練一次</button></div>'}else move(1)}
+function item(){return quiz[[0,0,0,0,8,12][mode]+q]}
+function test(){let total=mode===3?8:4
+if(q===total){app.innerHTML='<h2>本次答對 '+score+' / '+total+'</h2>'+wrong.join('')+'<button class=go onclick="openMode(mode)">再試一次</button>';return}
+let [s,a,r,p]=item(),opts=a.split('|').map((t,j)=>({t,j}))
+for(let k=3;k;k--){let j=Math.floor(Math.random()*(k+1));[opts[k],opts[j]]=[opts[j],opts[k]]}
+app.innerHTML='<div class="row spread"><b>會考題型練習　'+(q+1)+' / '+total+'</b><small>答對 '+score+' 題</small></div>'+(mode===5?'<p class=row><button onclick="speak(item()[3])">▶ 聆聽內容</button>'+rate+'</p>':p?'<blockquote>'+p+'</blockquote>':'')+'<h2>'+s+'</h2>'+opts.map(({t,j},k)=>'<button class=opt data-j="'+j+'" onclick="pick('+j+')">'+'ABCD'[k]+'.　'+t+'</button>').join('')+'<div id=result aria-live=polite></div>'}
+function pick(j){let [s,a,r,p]=item();document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.j===0)b.classList.add('good');else if(+b.dataset.j===j)b.classList.add('bad')})
+if(!j)score++;else wrong.push('<div class=box>'+s+'<br>正解　'+a.split('|')[0]+'<br>'+r+'</div>')
+award('quiz'+mode+q,!j);$('result').innerHTML='<div class=box>'+(j?'再想一想。':'答對了！')+r+(mode===5?'<br>'+p:'')+'</div><button class=go onclick="q++;test()">繼續 →</button>'}
+function manage(){app.innerHTML='<h2>我的字庫 · '+d.custom.length+' 筆</h2>每行輸入英文、中文，例句可省略。以逗號或 Tab 分隔，可直接貼上試算表資料。<p><textarea id=rows rows=5 aria-label="單字資料" placeholder="umbrella,雨傘,Bring an umbrella."></textarea></p><button class=go onclick="add()">加入字庫</button> <button onclick="u=6;openMode(0)">練習我的單字</button><p id=msg></p><div class=box>內建 6 組共 60 字。聽寫答對後，依序間隔 1、3、7、14 天複習。錯題須連續獨立答對三次。每題每天首次獨立答對得 10 XP，每 100 XP 升一級。</div>'+d.custom.map(([w,z])=>esc(w)+'　'+esc(z)).join('<br>')}
+function add(){let before=d.custom.length,skip=0;for(let line of $('rows').value.trim().split(/\r?\n/)){let [w,z,...e]=line.split(line.includes('\t')?'\t':',').map(x=>x.trim());if(!/^[A-Za-z][A-Za-z '-]{0,59}$/.test(w)||!z||base.concat(d.custom).some(x=>x[0].toLowerCase()===w.toLowerCase())){skip++;continue}d.custom.push([w,z,e.join(', ')])}save();manage();$('msg').textContent='已加入 '+(d.custom.length-before)+' 筆，跳過重複或格式錯誤 '+skip+' 筆。'}
+save();openMode(0)
+</script></html>
